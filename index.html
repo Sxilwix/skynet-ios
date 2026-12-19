@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SKYNET">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/skynet-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>SKYNET // Cybersecurity AI</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="orb">◉</span><div><b>SKYNET</b><small>CYBER DEFENSE SYSTEM</small></div></div>
+      <span class="status"><i></i> LOCAL CORE ACTIVE</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">PERSONAL SECURITY ASSISTANT // V1.0</p>
+      <h1>Bonjour.<br><em>Je veille sur ta sécurité.</em></h1>
+      <p class="sub">Noyau local actif · Services en ligne facultatifs</p>
+      <div class="core"><div class="ring r1"></div><div class="ring r2"></div><div class="coretext">SKY<br><small>CORE</small></div></div>
+    </section>
+
+    <section class="grid">
+      <article class="tile"><span>01 / PROTECTION</span><strong>Centre de défense</strong><p>Conseils et contrôles de sécurité iPhone.</p><button data-action="defense">Ouvrir le module</button></article>
+      <article class="tile"><span>02 / ANALYSE</span><strong>Vérifier un lien</strong><p>Repérer des signes suspects dans une URL.</p><button data-action="url">Analyser un lien</button></article>
+      <article class="tile"><span>03 / CONFIDENTIALITÉ</span><strong>Vie privée</strong><p>Bonnes pratiques et réglages recommandés.</p><button data-action="privacy">Voir les conseils</button></article>
+      <article class="tile"><span>04 / LABORATOIRE</span><strong>Cyber Lab</strong><p>Apprendre avec des scénarios défensifs.</p><button data-action="lab">Lancer une simulation</button></article>
+    </section>
+
+    <section class="panel" id="workspace" aria-live="polite">
+      <div class="panelhead"><span>TERMINAL / ASSISTANT</span><span class="dim">SESSION LOCALE</span></div>
+      <p id="message">Système prêt. Choisis un module pour commencer.</p>
+      <div id="urlbox" class="urlbox" hidden>
+        <label for="urlinput">Adresse web à examiner</label>
+        <input id="urlinput" type="url" placeholder="https://exemple.com" autocomplete="url">
+        <button id="checkurl">Examiner localement</button>
+        <p class="note">Analyse indicative de la forme du lien uniquement. Aucun verdict de réputation en ligne n'est effectué.</p>
+      </div>
+    </section>
+    <footer><span>SKYNET v1.0.0</span><span>DEFENSE · PRIVACY · LEARNING</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
