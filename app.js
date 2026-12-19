@@ -1,22 +1,20 @@
-const msg=document.getElementById('message'), urlbox=document.getElementById('urlbox');
-const responses={
- defense:"Centre de défense :\n1. Active les mises à jour automatiques d’iOS.\n2. Utilise un code robuste et Face ID.\n3. Active l’authentification à deux facteurs pour ton compte Apple.\n4. Vérifie Réglages > Général > VPN et gestion de l’appareil. Ne supprime rien si tu ne sais pas à quoi cela sert.",
- privacy:"Confidentialité :\n• Révise les autorisations de localisation, caméra, micro et photos.\n• Active Localiser mon iPhone.\n• Utilise les clés d’accès ou l’authentification à deux facteurs.\n• Évite les profils de configuration inconnus.",
- lab:"Cyber Lab : simulation défensive.\nScénario : tu reçois un message urgent qui demande ton mot de passe. Réflexe : ne clique pas, ouvre toi-même le site officiel, vérifie l’expéditeur par un autre canal et signale le message."
-};
-document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{
- const a=b.dataset.action; urlbox.hidden=a!=='url';
- msg.textContent=a==='url'?"Colle une adresse web. SKYNET examinera sa structure localement.":responses[a]||"Module prêt.";
-}));
-document.getElementById('checkurl').addEventListener('click',()=>{
- const raw=document.getElementById('urlinput').value.trim(); let u;
- try{u=new URL(raw)}catch{msg.textContent="Adresse invalide. Entre une URL complète commençant par https://.";return}
- const flags=[];
- if(u.protocol!=='https:')flags.push("Le lien n’utilise pas HTTPS.");
- if(u.username||u.password)flags.push("L’adresse contient des identifiants intégrés.");
- if(u.hostname.includes('xn--'))flags.push("Le domaine utilise un encodage international (punycode) : vérifie attentivement son orthographe.");
- if(u.hostname.split('.').length>4)flags.push("Le nom d’hôte comporte plusieurs sous-domaines.");
- if(u.hostname.length>45)flags.push("Le nom d’hôte est inhabituellement long.");
- msg.textContent=flags.length?"Points à vérifier : "+flags.join(" "):"Aucun indicateur structurel simple détecté. Cela ne prouve PAS que le site est sûr. N’entre jamais de mot de passe si tu as un doute.";
-});
-if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const $=s=>document.querySelector(s);
+const log=$('#chatlog');
+function addBubble(who,text){const d=document.createElement('div');d.className='bubble '+who;const b=document.createElement('b');b.textContent=who==='user'?'TOI : ':'SKYNET : ';d.append(b,document.createTextNode(text));log.appendChild(d);log.scrollTop=log.scrollHeight}
+function answer(q){const s=q.toLowerCase();
+ if(/bonjour|salut|allo|hello/.test(s))return "Bonjour ! Je suis là. On peut examiner un lien, parler de phishing ou renforcer la sécurité de ton iPhone.";
+ if(/phish|hameçonn|arnaque|sms|message suspect/.test(s))return "Ne clique pas sur le lien et ne réponds pas. Ouvre le site ou l'application officielle toi-même, vérifie l'expéditeur par un autre canal et ne communique aucun code. Tu peux coller le lien ici pour une analyse structurelle locale.";
+ if(/iphone|ios|sécur|proté|protection/.test(s))return "Pour renforcer ton iPhone : installe les mises à jour iOS, utilise un code robuste et Face ID, active l'authentification à deux facteurs du compte Apple et vérifie les profils inconnus dans Réglages > Général > VPN et gestion de l'appareil.";
+ if(/mot de passe|password|compte/.test(s))return "Utilise un mot de passe unique et long pour chaque compte, idéalement avec un gestionnaire de mots de passe ou une clé d’accès. Active l'authentification à deux facteurs et ne partage jamais tes codes de validation.";
+ if(/lien|url|site web|site internet/.test(s))return "Va dans OUTILS > Vérifier un lien et colle l'adresse complète. Mon contrôle local repère quelques anomalies de structure, mais ne vérifie pas la réputation du domaine et ne peut pas garantir qu'un site est sûr.";
+ if(/virus|malware|pirat|attaque/.test(s))return "Je peux t'aider à comprendre une menace et à protéger tes propres appareils. Je ne peux pas inspecter les autres applications ni scanner tout iOS : Apple limite cet accès aux applications ordinaires.";
+ if(/mémoire|retenir|souvenir/.test(s))return "Dans cette version, je garde le contexte uniquement pendant la session ouverte. Les conversations ne sont pas enregistrées automatiquement.";
+ return "Je peux t'aider avec le phishing, les mots de passe, la sécurité iPhone et l'analyse indicative de liens. Cette version utilise encore un moteur local simple : le véritable modèle IA distant sécurisé sera ajouté dans une prochaine étape.";
+}
+$('#send').addEventListener('click',()=>{const q=$('#prompt').value.trim();if(!q)return;addBubble('user',q);$('#prompt').value='';setTimeout(()=>addBubble('bot',answer(q)),180)});
+$('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#send').click()}});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.tab).classList.add('active')}));
+const responses={defense:"Centre de défense :\n1. Installe les mises à jour iOS.\n2. Utilise un code robuste et Face ID.\n3. Active l'authentification à deux facteurs Apple.\n4. Vérifie les profils inconnus dans Réglages > Général > VPN et gestion de l'appareil.",privacy:"Confidentialité : révise les autorisations de localisation, caméra, micro et photos. Active Localiser mon iPhone. N'installe pas de profil de configuration inconnu.",lab:"Cyber Lab : si un message prétend que ton compte sera fermé et demande ton mot de passe, ne clique pas. Ouvre toi-même le site officiel et vérifie l'alerte."};
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.action;$('#urlbox').hidden=a!=='url';$('#toolmessage').textContent=a==='url'?"Colle une adresse web pour examiner sa structure.":responses[a]}));
+$('#checkurl').addEventListener('click',()=>{let u;try{u=new URL($('#urlinput').value.trim())}catch{$('#toolmessage').textContent="Adresse invalide. Entre une URL complète commençant par https://.";return}const f=[];if(u.protocol!=='https:')f.push("Le lien n'utilise pas HTTPS.");if(u.username||u.password)f.push("Des identifiants sont intégrés à l'adresse.");if(u.hostname.includes('xn--'))f.push("Le domaine utilise le codage punycode.");if(u.hostname.split('.').length>4)f.push("Beaucoup de sous-domaines.");$('#toolmessage').textContent=f.length?"À vérifier : "+f.join(" ")+" Ce contrôle ne certifie pas le site.":"Aucun signal simple détecté. Cela ne prouve PAS que le site est sûr."});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
